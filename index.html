@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Pizza Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e8240c;
+  --orange: #ff6b00;
+  --black: #111010;
+  --gray: #6b6b6b;
+  --light: #f5f5f3;
+  --white: #ffffff;
+  --border: #e8e8e5;
+  --gold: #c9a84c;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 0 64px; height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  object-fit: cover; flex-shrink: 0;
+  border: 1.5px solid var(--border);
+}
+.nav-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--black); letter-spacing: -0.01em;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gray); text-decoration: none; transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1.5px; background: var(--red);
+  transform: scaleX(0); transition: transform 0.2s; transform-origin: left;
+}
+.nav-links a:hover { color: var(--black); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--red) !important; color: var(--white) !important;
+  padding: 11px 24px; border-radius: 100px;
+  font-size: 0.76rem !important; letter-spacing: 0.06em !important;
+  transition: all 0.2s !important; box-shadow: 0 4px 16px rgba(232,36,12,0.3) !important;
+}
+.nav-cta:hover { background: #c91c08 !important; transform: translateY(-1px) !important; }
+.nav-cta::after { display: none !important; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  position: relative;
+}
+
+/* LEFT — rich dark panel */
+.hero-left {
+  background: #0e0b09;
+  padding: 88px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* subtle grain texture overlay */
+.hero-left::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 100%, rgba(232,36,12,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(201,168,76,0.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-left > * { position: relative; z-index: 1; }
+
+/* speckle dots decoration */
+.hero-left-deco {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.hero-left-deco span {
+  position: absolute; border-radius: 50%;
+  background: var(--red); opacity: 0.06;
+}
+.hero-left-deco span:nth-child(1) { width: 320px; height: 320px; top: -100px; right: -80px; }
+.hero-left-deco span:nth-child(2) { width: 160px; height: 160px; bottom: 60px; right: 40px; opacity: 0.04; }
+.hero-left-deco span:nth-child(3) { width: 60px; height: 60px; top: 40%; left: 20px; opacity: 0.08; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 30px;
+}
+.hero-eyebrow-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+  animation: blink 1.8s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(232,36,12,0.6);
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 5vw, 5.4rem);
+  font-weight: 900; line-height: 1.0;
+  letter-spacing: -0.03em; color: #ffffff;
+}
+.hero-title em {
+  font-style: italic; color: var(--red);
+  display: block;
+  text-shadow: 0 0 60px rgba(232,36,12,0.35);
+}
+.hero-title .hero-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,0.15);
+  display: block;
+}
+.hero-desc {
+  margin-top: 28px; font-size: 0.97rem; color: rgba(255,255,255,0.52);
+  line-height: 1.82; font-weight: 300; max-width: 420px;
+}
+.hero-desc strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+.hero-btns { margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-solid {
+  background: var(--red); color: var(--white);
+  padding: 15px 34px; border-radius: 100px;
+  font-size: 0.84rem; font-weight: 600; letter-spacing: 0.03em;
+  text-decoration: none; transition: all 0.22s;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 28px rgba(232,36,12,0.45);
+}
+.btn-solid:hover { background: #c91c08; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(232,36,12,0.55); }
+.btn-line {
+  background: transparent; color: rgba(255,255,255,0.75);
+  padding: 14px 34px; border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  font-size: 0.84rem; font-weight: 500;
+  text-decoration: none; transition: all 0.22s;
+}
+.btn-line:hover { border-color: rgba(255,255,255,0.5); color: #fff; background: rgba(255,255,255,0.06); }
+
+.hero-nums {
+  margin-top: 56px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; gap: 44px;
+}
+.hnum-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900;
+  color: #ffffff; line-height: 1;
+}
+.hnum-val sup { font-size: 1.1rem; color: var(--red); }
+.hnum-label {
+  font-size: 0.66rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.38); margin-top: 6px;
+}
+
+/* RIGHT — full video panel */
+.hero-right {
+  background: #0a0603;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-video-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, rgba(14,11,9,0.45) 0%, transparent 40%),
+              linear-gradient(to top, rgba(10,6,3,0.5) 0%, transparent 50%);
+}
+
+/* floating chips over the video */
+.hero-tag-chip {
+  position: absolute; background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(255,255,255,0.6); border-radius: 100px;
+  padding: 10px 20px; font-size: 0.76rem; font-weight: 600;
+  color: var(--black); white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  display: flex; align-items: center; gap: 8px;
+  z-index: 3; backdrop-filter: blur(10px);
+}
+.chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.chip-1 { top: 20%; left: 6%; animation: chipfloat 5s ease-in-out infinite; }
+.chip-2 { bottom: 22%; right: 5%; animation: chipfloat 5s 1.5s ease-in-out infinite; }
+.chip-3 { top: 62%; left: 4%; animation: chipfloat 5s 3s ease-in-out infinite; }
+@keyframes chipfloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.hero-rating-badge {
+  position: absolute; top: 18%; right: 6%;
+  background: var(--red); color: var(--white);
+  border-radius: 16px; padding: 14px 20px;
+  text-align: center; z-index: 3;
+  animation: chipfloat 5s 0.8s ease-in-out infinite;
+  box-shadow: 0 12px 36px rgba(232,36,12,0.45);
+}
+.rating-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; line-height: 1; }
+.rating-stars { font-size: 0.65rem; letter-spacing: 2px; margin-top: 3px; opacity: 0.9; }
+.rating-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; margin-top: 2px; }
+
+/* video play indicator bottom-left */
+.hero-video-label {
+  position: absolute; bottom: 28px; left: 28px; z-index: 3;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px; padding: 9px 18px 9px 12px;
+}
+.play-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--red); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: 0 0 12px rgba(232,36,12,0.5);
+}
+.play-dot svg { width: 10px; height: 10px; fill: white; margin-left: 1px; }
+.play-text { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.85); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 15px 0; overflow: hidden; background: #0e0b09;
+}
+.ticker-track {
+  display: flex; animation: ticker 30s linear infinite; white-space: nowrap;
+}
+.ticker-item {
+  font-size: 0.74rem; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(255,255,255,0.45);
+  padding: 0 40px; display: flex; align-items: center; gap: 40px;
+}
+.ticker-item::after { content: '◆'; color: var(--red); font-size: 0.45rem; opacity: 0.7; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SHARED SECTION STYLES ── */
+section { padding: 110px 72px; }
+.sec-label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+}
+.sec-label::before { content: ''; width: 24px; height: 1.5px; background: var(--red); }
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+  font-weight: 900; letter-spacing: -0.025em;
+  color: var(--black); line-height: 1.05; margin-bottom: 0;
+}
+.sec-title em { font-style: italic; color: var(--red); }
+
+/* ── MENU ── */
+#menu { background: var(--white); }
+.menu-head {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: end; gap: 32px; margin-bottom: 64px;
+}
+.menu-sub { margin-top: 16px; font-size: 0.94rem; color: var(--gray); font-weight: 300; line-height: 1.75; max-width: 480px; }
+.cat-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cat-btn {
+  padding: 10px 22px; border-radius: 100px;
+  border: 1.5px solid var(--border); background: transparent;
+  font-family: 'Outfit', sans-serif; font-size: 0.74rem; font-weight: 600;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--gray);
+  cursor: pointer; transition: all 0.18s;
+}
+.cat-btn:hover { border-color: var(--black); color: var(--black); }
+.cat-btn.active { background: var(--black); border-color: var(--black); color: var(--white); }
+
+.menu-list { display: flex; flex-direction: column; }
+.menu-row {
+  display: grid; grid-template-columns: 68px 1fr auto;
+  align-items: center; gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.menu-row:first-child { border-top: 1px solid var(--border); }
+.menu-row::before {
+  content: ''; position: absolute; left: -72px; right: -72px; top: 0; bottom: 0;
+  background: var(--light); opacity: 0; transition: opacity 0.2s; z-index: -1;
+  border-radius: 0;
+}
+.menu-row:hover::before { opacity: 1; }
+.menu-row-icon {
+  width: 60px; height: 60px; border-radius: 14px;
+  background: var(--light); display: flex; align-items: center;
+  justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.menu-row-icon img { width: 100%; height: 100%; object-fit: cover; }
+.menu-row:hover .menu-row-icon { transform: scale(1.08) rotate(-4deg); }
+.menu-row-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem; font-weight: 700;
+  color: var(--black); margin-bottom: 4px;
+}
+.menu-row-desc { font-size: 0.78rem; color: var(--gray); font-weight: 300; line-height: 1.55; }
+.menu-row-right { text-align: right; flex-shrink: 0; }
+.menu-row-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700; color: var(--black);
+}
+.menu-row-size { font-size: 0.68rem; color: var(--gray); font-weight: 400; letter-spacing: 0.04em; margin-top: 3px; }
+.menu-badge {
+  display: inline-block; font-size: 0.58rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 100px; margin-left: 8px;
+  vertical-align: middle;
+}
+.badge-hot { background: #fff0ee; color: var(--red); border: 1px solid rgba(232,36,12,0.15); }
+.badge-new { background: #fff8e1; color: #c47a00; border: 1px solid rgba(196,122,0,0.15); }
+
+.menu-divider {
+  padding: 20px 0 10px;
+  font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gray);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── FEATURED STRIP ── */
+.featured-strip {
+  background: var(--black);
+  padding: 0 72px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.feat-card {
+  padding: 56px 48px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+}
+.feat-card:last-child { border-right: none; }
+.feat-card-img {
+  width: 100%; height: 200px;
+  object-fit: cover; border-radius: 12px;
+  margin-bottom: 24px;
+  filter: brightness(0.9);
+  transition: filter 0.3s, transform 0.4s;
+}
+.feat-card:hover .feat-card-img { filter: brightness(1.05); transform: scale(1.02); }
+.feat-card-eyebrow {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 10px;
+}
+.feat-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--white);
+  line-height: 1.2; margin-bottom: 10px;
+}
+.feat-card-desc {
+  font-size: 0.83rem; color: rgba(255,255,255,0.5);
+  line-height: 1.7; font-weight: 300; margin-bottom: 20px;
+}
+.feat-card-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900; color: var(--white);
+}
+.feat-card-price sub {
+  font-size: 0.75rem; font-weight: 400; opacity: 0.5;
+  font-family: 'Outfit', sans-serif; margin-left: 4px;
+}
+
+/* ── GALLERY ── */
+#gallery { background: var(--light); padding: 110px 0; }
+.gallery-inner { padding: 0 72px; }
+.gallery-head { margin-bottom: 52px; display: flex; justify-content: space-between; align-items: flex-end; }
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-template-rows: 310px 310px;
+  gap: 4px; border-radius: 20px; overflow: hidden;
+}
+.gal-cell {
+  background: var(--white);
+  overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.gal-cell:first-child { grid-row: span 2; }
+.gal-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.gal-cell:hover .gal-img { transform: scale(1.06); }
+.gal-emoji-fallback {
+  font-size: 6rem;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.gal-cell:hover .gal-emoji-fallback { transform: scale(1.15); }
+.gal-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 32px 20px 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.95);
+  opacity: 0; transform: translateY(6px);
+  transition: all 0.28s;
+}
+.gal-cell:hover .gal-caption { opacity: 1; transform: translateY(0); }
+
+/* ── ABOUT ── */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: start; }
+.about-big-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 400; font-style: italic;
+  line-height: 1.55; color: var(--black);
+  padding-left: 28px; border-left: 3px solid var(--red);
+  margin: 36px 0;
+}
+.about-body p {
+  font-size: 0.93rem; color: var(--gray); line-height: 1.88;
+  font-weight: 300; margin-bottom: 18px;
+}
+.about-body p strong { color: var(--black); font-weight: 500; }
+.about-feats { margin-top: 52px; display: flex; flex-direction: column; gap: 0; }
+.about-feat-row {
+  display: flex; align-items: center; gap: 22px;
+  padding: 22px 0; border-bottom: 1px solid var(--border);
+  transition: background 0.2s; cursor: default;
+}
+.about-feat-row:first-child { border-top: 1px solid var(--border); }
+.feat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--red); line-height: 1; min-width: 60px;
+}
+.feat-info strong {
+  display: block; font-size: 0.9rem; font-weight: 600; color: var(--black); margin-bottom: 2px;
+}
+.feat-info span { font-size: 0.78rem; color: var(--gray); font-weight: 300; }
+.about-right { padding-top: 24px; }
+.about-img-stack { position: relative; }
+.about-main-img {
+  width: 100%; height: 400px;
+  object-fit: cover; border-radius: 20px;
+  display: block;
+}
+.about-secondary-img {
+  position: absolute; bottom: -24px; right: -24px;
+  width: 180px; height: 180px;
+  object-fit: cover; border-radius: 16px;
+  border: 4px solid var(--white);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+}
+.about-tag {
+  position: absolute; top: 24px; left: 24px;
+  background: var(--red); color: var(--white);
+  border-radius: 12px; padding: 12px 18px;
+}
+.about-tag-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; line-height: 1; }
+.about-tag-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-top: 2px; }
+.about-stat-pills {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 52px;
+}
+.stat-pill {
+  background: var(--light); border: 1.5px solid var(--border);
+  border-radius: 100px; padding: 9px 20px;
+  font-size: 0.76rem; font-weight: 600; color: var(--black);
+  display: flex; align-items: center; gap: 6px;
+}
+.stat-pill span { color: var(--red); }
+
+/* ── ORDER CTA ── */
+#order {
+  background: var(--black);
+  padding: 110px 72px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 88px;
+  position: relative; overflow: hidden;
+}
+.order-bg {
+  position: absolute; inset: 0;
+  background: url('galaxy-pizza-g-burger.jpg') center/cover no-repeat;
+  opacity: 0.06;
+}
+.order-left { position: relative; z-index: 1; }
+.order-left .sec-label { color: rgba(255,255,255,0.4); }
+.order-left .sec-label::before { background: rgba(255,255,255,0.4); }
+.order-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.03; letter-spacing: -0.025em;
+}
+.order-title em { font-style: italic; color: var(--red); }
+.order-sub { margin-top: 22px; font-size: 0.96rem; color: rgba(255,255,255,0.48); font-weight: 300; line-height: 1.75; }
+.order-right {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 24px; padding: 52px;
+  position: relative; z-index: 1;
+  backdrop-filter: blur(8px);
+}
+.order-phone-label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 10px;
+}
+.order-phone-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem; font-weight: 700; color: var(--white);
+  margin-bottom: 28px; display: block; line-height: 1.2;
+}
+.btn-fire {
+  width: 100%; display: block; text-align: center;
+  background: var(--red); color: var(--white);
+  padding: 17px 32px; border-radius: 14px;
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em;
+  text-decoration: none; transition: all 0.2s;
+  box-shadow: 0 8px 28px rgba(232,36,12,0.4);
+}
+.btn-fire:hover { background: #c91c08; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(232,36,12,0.45); }
+.order-divider {
+  margin: 22px 0; display: flex; align-items: center; gap: 12px;
+  font-size: 0.7rem; color: rgba(255,255,255,0.28); font-weight: 400;
+}
+.order-divider::before, .order-divider::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1);
+}
+.order-info-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.45); font-weight: 300;
+  margin-bottom: 12px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #0d0d0d;
+  padding: 64px 72px 36px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px; padding-bottom: 52px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-logo-img {
+  width: 44px; height: 44px; border-radius: 10px;
+  object-fit: cover; border: 1px solid rgba(255,255,255,0.12);
+}
+.footer-logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--white);
+}
+.footer-tagline { font-size: 0.86rem; color: rgba(255,255,255,0.38); line-height: 1.75; font-weight: 300; }
+.footer-col h4 {
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li {
+  font-size: 0.86rem; color: rgba(255,255,255,0.38); margin-bottom: 12px;
+  font-weight: 300; cursor: pointer; transition: color 0.2s;
+}
+.footer-col ul li:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom {
+  padding-top: 28px; display: flex;
+  justify-content: space-between; align-items: center;
+  font-size: 0.72rem; color: rgba(255,255,255,0.25);
+}
+.footer-bottom a { color: var(--red); text-decoration: none; }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1000px) {
+  nav { padding: 0 28px; }
+  .nav-links { display: none; }
+  section { padding: 80px 28px; }
+  #home { grid-template-columns: 1fr; }
+  .hero-left { padding: 64px 28px; }
+  .hero-right { min-height: 420px; }
+  .menu-head { grid-template-columns: 1fr; }
+  .featured-strip { grid-template-columns: 1fr; padding: 0 28px; }
+  .gallery-inner { padding: 0 28px; }
+  .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gal-cell:first-child { grid-row: span 1; }
+  .gal-cell { min-height: 200px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-secondary-img { display: none; }
+  #order { grid-template-columns: 1fr; gap: 48px; padding: 80px 28px; }
+  footer { padding: 52px 28px 28px; }
+  .footer-top { grid-template-columns: 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .menu-row::before { left: -28px; right: -28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="#home">
+    <img src="pizza1.png" alt="Galaxy Pizza Logo" class="nav-logo">
+    <div class="nav-name">Galaxy Pizza</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <!-- background decoration circles -->
+    <div class="hero-left-deco" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Lagos's Finest Pizza
+    </div>
+    <h1 class="hero-title">
+      The Art of
+      <em>Perfect</em>
+      <span class="hero-outline">Pizza.</span>
+    </h1>
+    <p class="hero-desc">
+      Legendary hand-crafted pizzas baked in <strong>stone ovens</strong>.
+      Over <strong>12 signature creations</strong> — from BBQ Chicken Special
+      to Philly Cheesesteak. Real flavours, real Lagos.
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-solid">View Full Menu →</a>
+      <a href="#order" class="btn-line">Order Now</a>
+    </div>
+    <div class="hero-nums">
+      <div>
+        <div class="hnum-val">12<sup>+</sup></div>
+        <div class="hnum-label">Signature Pizzas</div>
+      </div>
+      <div>
+        <div class="hnum-val">★4.8</div>
+        <div class="hnum-label">Customer Rating</div>
+      </div>
+      <div>
+        <div class="hnum-val">900<sup>°</sup></div>
+        <div class="hnum-label">Stone Oven Heat</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <video class="hero-video" autoplay muted loop playsinline poster="pizza2.jpg">
+      <source src="v29044g50000d69hfmnog65jeb51sqm0.MP4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
+    <div class="hero-tag-chip chip-1"><div class="chip-dot"></div> Stone Oven Baked</div>
+    <div class="hero-tag-chip chip-2"><div class="chip-dot"></div> Fast Delivery</div>
+    <div class="hero-tag-chip chip-3"><div class="chip-dot"></div> Fresh Daily</div>
+    <div class="hero-rating-badge">
+      <div class="rating-num">4.8</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-label">Rating</div>
+    </div>
+    <div class="hero-video-label">
+      <div class="play-dot">
+        <svg viewBox="0 0 10 12" xmlns="http://www.w3.org/2000/svg"><polygon points="0,0 10,6 0,12"/></svg>
+      </div>
+      <span class="play-text">Now Showing</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Free Delivery — Island &amp; Mainland</span>
+    <span class="ticker-item">Fresh Dough Every Day</span>
+    <span class="ticker-item">Open 7 Days a Week</span>
+    <span class="ticker-item">Family &amp; Regular Sizes</span>
+    <span class="ticker-item">BBQ Chicken Special</span>
+    <span class="ticker-item">Philly Cheesesteak Pizza</span>
+    <span class="ticker-item">Double Meat Feast</span>
+    <span class="ticker-item">Stone Oven at 900°F</span>
+    <span class="ticker-item">Free Delivery — Island &amp; Mainland</span>
+    <span class="ticker-item">Fresh Dough Every Day</span>
+    <span class="ticker-item">Open 7 Days a Week</span>
+    <span class="ticker-item">Family &amp; Regular Sizes</span>
+    <span class="ticker-item">BBQ Chicken Special</span>
+    <span class="ticker-item">Philly Cheesesteak Pizza</span>
+    <span class="ticker-item">Double Meat Feast</span>
+    <span class="ticker-item">Stone Oven at 900°F</span>
+  </div>
+</div>
+
+<!-- FEATURED STRIP -->
+<div class="featured-strip">
+  <div class="feat-card reveal">
+    <div class="feat-card-eyebrow">Fan Favourite</div>
+    <img src="chicken-barbeque.jpg" alt="BBQ Chicken Special" class="feat-card-img">
+    <div class="feat-card-title">BBQ Chicken Special</div>
+    <div class="feat-card-desc">Smoky BBQ sauce, juicy chicken, fresh peppers &amp; garlic on a 48-hour proofed crust.</div>
+    <div class="feat-card-price">₦4,000 <sub>Regular</sub></div>
+  </div>
+  <div class="feat-card reveal" style="transition-delay:.12s">
+    <div class="feat-card-eyebrow">Most Ordered</div>
+    <img src="doublemeat-feast.jpg" alt="Double Meat Feast" class="feat-card-img">
+    <div class="feat-card-title">Double Meat Feast</div>
+    <div class="feat-card-desc">Hot pepperoni, minced beef, red &amp; green peppers with a generous cheese blanket.</div>
+    <div class="feat-card-price">₦4,500 <sub>Regular</sub></div>
+  </div>
+  <div class="feat-card reveal" style="transition-delay:.24s">
+    <div class="feat-card-eyebrow">Chef's Pick</div>
+    <img src="Philly-Cheesesteak-Pizza.jpg" alt="Philly Cheesesteak" class="feat-card-img">
+    <div class="feat-card-title">Philly Cheesesteak</div>
+    <div class="feat-card-desc">Beef steak, cheddar, peppers, onions, mushrooms — Lagos meets Philly.</div>
+    <div class="feat-card-price">₦4,500 <sub>Regular</sub></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-head reveal">
+    <div>
+      <div class="sec-label">Full Price List</div>
+      <h2 class="sec-title">Our <em>Menu</em></h2>
+      <p class="menu-sub">Every pizza built from scratch with premium ingredients and dough proofed for 48 hours. Two sizes — Regular and Family.</p>
+    </div>
+    <div class="cat-row">
+      <button class="cat-btn active" data-filter="all">All</button>
+      <button class="cat-btn" data-filter="pizza">Pizzas</button>
+      <button class="cat-btn" data-filter="drink">Drinks</button>
+      <button class="cat-btn" data-filter="shake">Shakes</button>
+    </div>
+  </div>
+
+  <div class="menu-list reveal">
+    <div class="menu-divider">— Signature Pizzas</div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="Hawaiian-Pizza-7.jpg" alt="Hawaiian"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Hawaiian <span class="menu-badge badge-hot">Hot</span></div>
+        <div class="menu-row-desc">Pineapple, Beef Pepperoni, Mushrooms, Garlic and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,000</div>
+        <div class="menu-row-size">Family ₦5,300</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="arabica-pizza.jpg" alt="Arabica Pizza"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Arabica Pizza <span class="menu-badge badge-new">New</span></div>
+        <div class="menu-row-desc">Beef Pepperoni, Onions, Mushrooms, Red Pepper and Chilli</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,000</div>
+        <div class="menu-row-size">Family ₦5,500</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="chilli Shrimps-Pizza.jpg" alt="Chilli Shrimps"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Chilli Shrimps Pizza <span class="menu-badge badge-hot">Hot</span></div>
+        <div class="menu-row-desc">Shrimps, Onions, Chilli and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,500</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="pepperoni-pizza.jpeg" alt="Pepperoni Pizza"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Pepperoni Pizza</div>
+        <div class="menu-row-desc">Tomato Sauce, Oregano, Mozzarella Cheese, Sliced Pepperoni</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦3,500</div>
+        <div class="menu-row-size">Family ₦5,000</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="vegetable-pizza.png" alt="Vegetable Supreme"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Vegetable Supreme</div>
+        <div class="menu-row-desc">Tomatoes, Onions, Red Peppers, Green Pepper, Garlic, Olives, Mushrooms, Sweet Corn, Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,900</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="chicken-shawarma-pizza.jpg" alt="Chicken Shawarma Pizza"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Chicken Shawarma Pizza <span class="menu-badge badge-hot">Hot</span></div>
+        <div class="menu-row-desc">Garlic Sauce, Onions, Tomatoes, Cheese, Chicken and Pickle</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦3,500</div>
+        <div class="menu-row-size">Family ₦4,500</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="beef-special-pizza.png" alt="Beef Special"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Beef Special</div>
+        <div class="menu-row-desc">Tomatoes, Onions, Green Peppers, Garlic, Minced Beef, BBQ Sauce and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,000</div>
+        <div class="menu-row-size">Family ₦5,000</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="chicken-barbeque.jpg" alt="BBQ Chicken Special"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">BBQ Chicken Special <span class="menu-badge badge-hot">Hot</span></div>
+        <div class="menu-row-desc">Tomatoes, Onions, Green Peppers, Red Peppers, Garlic, BBQ Sauce, Chicken and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,000</div>
+        <div class="menu-row-size">Family ₦5,000</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="chicken-mexicana.jpg" alt="Chicken Mexicana"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Chicken Mexicana</div>
+        <div class="menu-row-desc">Red Peppers, Green Peppers, Onions, Red Chilli, Seasoned Chicken Breast and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,500</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="Philly-Cheesesteak-Pizza.jpg" alt="Philly Cheesesteak"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Philly Cheesesteak Pizza</div>
+        <div class="menu-row-desc">Beef Steak, Cheddar Cheese, Red Peppers, Green Peppers, Onions, Mushrooms with Special Sauce</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,800</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="TandooriChicken.jpeg" alt="Tandoori Spicy Chicken"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Tandoori Spicy Chicken <span class="menu-badge badge-hot">Hot</span></div>
+        <div class="menu-row-desc">Onions, Red Peppers, Tandoori Chicken Cubes and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,000</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="doublemeat-feast.jpg" alt="Double Meat Feast"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Double Meat Feast</div>
+        <div class="menu-row-desc">Red Peppers, Green Peppers, Minced Beef, Hot Pepperoni and Cheese</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦4,500</div>
+        <div class="menu-row-size">Family ₦5,000</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="pizza">
+      <div class="menu-row-icon"><img src="Margherita-pizza.jpg" alt="Margherita"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Margherita</div>
+        <div class="menu-row-desc">Classic tomato base, Mozzarella, Basil — choose Standard, Red Pepper, Green Pepper, Mushroom, Pineapple, Sweet Corn, Tuna or Beef</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦3,500</div>
+        <div class="menu-row-size">Family from ₦3,500</div>
+      </div>
+    </div>
+
+    <div class="menu-divider">— Drinks &amp; Shakes</div>
+
+    <div class="menu-row" data-cat="drink">
+      <div class="menu-row-icon"><img src="softdrinks.jpg" alt="Soft Drinks"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Soft Drinks</div>
+        <div class="menu-row-desc">Fanta, Coca-Cola, Sprite, Pepsi — served ice cold</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦300+</div>
+        <div class="menu-row-size">Various sizes</div>
+      </div>
+    </div>
+
+    <div class="menu-row" data-cat="shake">
+      <div class="menu-row-icon"><img src="milkshake.jpg" alt="House Milkshakes"></div>
+      <div class="menu-row-body">
+        <div class="menu-row-name">House Milkshakes</div>
+        <div class="menu-row-desc">Vanilla, Strawberry, Banana, Oreo, Mango, Galaxy Delight, Tropical Splash and more</div>
+      </div>
+      <div class="menu-row-right">
+        <div class="menu-row-price">₦2,300</div>
+        <div class="menu-row-size">All same price</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-head">
+      <div>
+        <div class="sec-label reveal">Our World</div>
+        <h2 class="sec-title reveal">Fresh Out<br>the <em>Oven</em></h2>
+      </div>
+    </div>
+    <div class="gallery-mosaic reveal">
+      <div class="gal-cell">
+        <img src="chicken-barbeque.jpg" alt="BBQ Chicken Special" class="gal-img">
+        <div class="gal-caption">BBQ Chicken Special</div>
+      </div>
+      <div class="gal-cell">
+        <img src="Philly-Cheesesteak-Pizza.jpg" alt="Philly Cheesesteak" class="gal-img">
+        <div class="gal-caption">Philly Cheesesteak</div>
+      </div>
+      <div class="gal-cell">
+        <img src="doublemeat-feast.jpg" alt="Double Meat Feast" class="gal-img">
+        <div class="gal-caption">Double Meat Feast</div>
+      </div>
+      <div class="gal-cell">
+        <img src="milkshake.jpg" alt="House Milkshakes" class="gal-img">
+        <div class="gal-caption">House Milkshakes</div>
+      </div>
+      <div class="gal-cell">
+        <img src="Hawaiian-Pizza-7.jpg" alt="Hawaiian Pizza" class="gal-img">
+        <div class="gal-caption">Hawaiian Pizza</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-title">Made with <em>Passion</em></h2>
+      <blockquote class="about-big-quote">
+        "Not a franchise. Not a copy. A genuinely Lagos story, built slice by slice."
+      </blockquote>
+      <div class="about-body">
+        <p>Galaxy Pizza started with one obsession: <strong>making the best pizza in Nigeria</strong>. From our signature Hawaiian to the fire-laced Chilli Shrimps, every pizza was crafted, tested, and perfected in our kitchen before it ever reached your table.</p>
+        <p>We believe good food should be accessible — that's why we offer <strong>two sizes, honest prices</strong>, and a menu wide enough for every craving, from the meat lover to the veggie devotee.</p>
+      </div>
+      <div class="about-feats">
+        <div class="about-feat-row">
+          <div class="feat-num">12+</div>
+          <div class="feat-info"><strong>Signature Pizzas</strong><span>Crafted, tested, and perfected in-house</span></div>
+        </div>
+        <div class="about-feat-row">
+          <div class="feat-num">900°</div>
+          <div class="feat-info"><strong>Stone Oven Temperature</strong><span>Authentic char and chew nobody else replicates</span></div>
+        </div>
+        <div class="about-feat-row">
+          <div class="feat-num">7</div>
+          <div class="feat-info"><strong>Days a Week</strong><span>Open every day — rain or shine, hungry or not</span></div>
+        </div>
+        <div class="about-feat-row">
+          <div class="feat-num">2×</div>
+          <div class="feat-info"><strong>Size Options</strong><span>Regular and Family for any occasion</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal" style="transition-delay:.15s">
+      <div class="about-img-stack">
+        <img src="pizza2.jpg" alt="Galaxy Pizza Kitchen" class="about-main-img">
+        <img src="milkshake.jpg" alt="House Milkshakes" class="about-secondary-img">
+        <div class="about-tag">
+          <div class="about-tag-num">4.8★</div>
+          <div class="about-tag-label">Lagos Rating</div>
+        </div>
+      </div>
+      <div class="about-stat-pills">
+        <div class="stat-pill">🔥 Stone Oven <span>900°F</span></div>
+        <div class="stat-pill">🌿 Fresh Daily</div>
+        <div class="stat-pill">🛵 Fast Delivery</div>
+        <div class="stat-pill">⭐ Rated <span>4.8</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-bg"></div>
+  <div class="order-left reveal">
+    <div class="sec-label">Get Your Pizza</div>
+    <div class="order-title">
+      Hungry?<br>Let's <em>Fix</em><br>That.
+    </div>
+    <p class="order-sub">Call us now or walk in. Fresh, hot, and ready — that's the Galaxy promise every single time.</p>
+  </div>
+  <div class="order-right reveal" style="transition-delay:.15s">
+    <div class="order-phone-label">Call to Order</div>
+    <span class="order-phone-num">📞 Galaxy Pizza Lagos</span>
+    <a href="tel:+234000000000" class="btn-fire">Place Your Order Now</a>
+    <div class="order-divider">or visit us in person</div>
+    <div class="order-info-row">📍 Lagos, Nigeria</div>
+    <div class="order-info-row">🕐 Open daily — 7 days a week</div>
+    <div class="order-info-row">🛵 Island &amp; Mainland delivery available</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <img src="pizza1.png" alt="Galaxy Pizza" class="footer-logo-img">
+        <div class="footer-logo-name">Galaxy Pizza</div>
+      </div>
+      <p class="footer-tagline">Lagos's finest hand-crafted pizzas.<br>Baked in stone ovens at 900°F.<br>Made with love, served with pride.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li>Home</li><li>Menu</li><li>Gallery</li><li>About Us</li><li>Order Now</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📍 Lagos, Nigeria</li>
+        <li>📞 Call to Order</li>
+        <li>🕐 Open 7 Days a Week</li>
+        <li>🛵 Island &amp; Mainland Delivery</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Galaxy Pizza Lagos. All rights reserved.</span>
+    <span>Made with ❤️ in Lagos</span>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.menu-row').forEach(row => {
+        const cat = row.dataset.cat;
+        if (filter === 'all' || cat === filter) {
+          row.style.display = 'grid';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
